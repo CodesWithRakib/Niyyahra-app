@@ -3,8 +3,8 @@
 **Document ID:** `IMPL-006`  
 **Started:** 2026-12-06  
 **Last Updated:** 2026-12-06  
-**Authorized Scope:** `TASK-01` through `TASK-10` (Shared Packages + Backend + Platform Foundations)  
-**Overall Status:** `TASK-01 THROUGH TASK-10 COMPLETE`
+**Authorized Scope:** `TASK-01` through `TASK-11` (Shared Packages + Backend + Platform Foundations + Shared Component Library)  
+**Overall Status:** `TASK-01 THROUGH TASK-11 COMPLETE`
 
 ---
 
@@ -30,6 +30,7 @@
 | `TASK-08` | `CmsModule` & `ContentModule` (Isolated Admin RBAC, Draft->Review->Publish, Zod pack validation, SHA-256 bundles, public manifest & Tafsir) | `TASK-06` | `COMPLETE` | `build`, `typecheck`, `lint`, and `4/4` CMS/Content workflow & safeguard tests passed against Postgres 18 (`13/13` total). |
 | `TASK-09` | `SyncModule` (Idempotent push, `pg_advisory_xact_lock` concurrency, cursor pull, Qaza append, Quran interval union, note conflict copies, JSON export) | `TASK-03`, `TASK-07` | `COMPLETE` | `build`, `typecheck`, `lint`, and `6/6` concurrency, rollback, idempotency & conflict tests passed against Postgres 18 (`19/19` API tests total). |
 | `TASK-10` | `@niyyahra/api-client`, `apps/mobile` (Expo RN + `expo-sqlite` FTS5 + `SecureStore`), `apps/web` (Next.js App Router + CSS Modules + `IndexedDB`) | `TASK-02`, `TASK-04`, `TASK-05` | `COMPLETE` | `@niyyahra/api-client` (`6/6` tests), `apps/mobile` (`typecheck`, `lint`, `4/4` Node FTS5 SQLite tests, Hermes `expo export --platform android`), and `apps/web` (`lint`, `typecheck`, `next build`, `3/3` IndexedDB tests) all passed; see `PHASE-13-ENGINEERING-REPORT.md`. |
+| `TASK-11` | Shared-Contract Component Library across `apps/mobile` & `apps/web` (`33` components across `primitives`, `navigation`, `overlays`, `domain`) + `expo-font` / `@expo-google-fonts/*` + SVG/Lucide icons + `/components-preview` playground | `TASK-02`, `TASK-05` | `COMPLETE` | Uncached monorepo `build`, `typecheck`, `lint`, Hermes Android export (`3717` modules, `6.3MB` `.hbc`), `next build`, and `76/76` tests (`15/15` Web + `14/14` Mobile incl. `10/10` RNTL + `47/47` shared/API) passed; see `PHASE-14-ENGINEERING-REPORT.md`. |
 | `TASK-02` | `@niyyahra/tokens` (`packages/tokens`) compiling `docs/design/design-tokens.json` -> `generated/tokens.css` & `generated/tokens.ts` + zero-elevation `native.ts` | `TASK-01` | `COMPLETE` | `tsc` build + lint + `5/5` Vitest tests passing (borderless, `shadow: none`, `elevation: 0`, `pill: 9999`, 26/26 WCAG AA contrast checks `>= 4.5:1`). |
 | `TASK-03` | `@niyyahra/validation` (`packages/validation`) canonical Zod v4 schemas (`auth`, `preferences`, `worship`, `sync`, `cms`) | `TASK-01` | `COMPLETE` | `tsc` build + lint + `6/6` Vitest tests passing (including `.toUpperCase()` transform & 6,236-Ayah CMS pack guard). |
 | `TASK-04` | `@niyyahra/domain` (`packages/domain`) pure TS engines (`prayer`, `qibla`, `hijri`, `khatam`, `zakat`, `geo`, `sync`, `entitlements`) | `TASK-01` | `COMPLETE` | `tsc` build + lint + `7/7` Vitest tests passing (Dhaka `277.6°`, London `119.0°`, Islamic Foundation BD preset, integer Zakat math, Qaza/Ayah merge). |
@@ -38,4 +39,4 @@
 ---
 
 ## Next Recommended Engineering Task
-- **`TASK-11` (Component Library Implementation across Mobile & Web)** — ready to start upon explicit Phase 14 authorization (see [PHASE-13-ENGINEERING-REPORT.md](./PHASE-13-ENGINEERING-REPORT.md)).
+- **`TASK-12` (Onboarding `SCR-01`..`SCR-05` & Home/Overview/Notifications `SCR-06`..`SCR-08`)** — ready to start upon explicit Phase 15 authorization (see [PHASE-14-ENGINEERING-REPORT.md](./PHASE-14-ENGINEERING-REPORT.md)).

@@ -12,6 +12,7 @@ export function createNativeTheme(mode: ThemeMode): {
   readonly radii: DesignTokensDocument["componentRadii"];
   readonly spacing: DesignTokensDocument["spacing"];
   readonly typography: DesignTokensDocument["typography"];
+  readonly motion: DesignTokensDocument["motion"];
 } {
   return {
     mode,
@@ -20,5 +21,6 @@ export function createNativeTheme(mode: ThemeMode): {
     radii: designTokens.componentRadii,
     spacing: designTokens.spacing,
     typography: designTokens.typography,
+    motion: designTokens.motion,
   };
 }

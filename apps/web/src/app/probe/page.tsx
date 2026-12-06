@@ -81,6 +81,9 @@ export default function WebProbePage(): React.JSX.Element {
           >
             Probe /health
           </button>
+          <Link href="/components-preview" className={styles.pillSelector}>
+            Component Playground
+          </Link>
         </div>
       </section>
     </main>

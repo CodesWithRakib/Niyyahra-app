@@ -1,0 +1,280 @@
+/* Navigation, Lists & Settings Groups — Borderless, shadowless, RTL-logical layout */
+
+.bottomTabBar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-height: 64px;
+  padding-top: var(--ny-space-2);
+  padding-bottom: max(var(--ny-space-2), env(safe-area-inset-bottom));
+  padding-inline: var(--ny-space-2);
+  background-color: var(--ny-surface-primary);
+  border: none;
+  box-shadow: var(--ny-shadow);
+}
+
+.bottomTabItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 4px;
+  background: transparent;
+  color: var(--ny-icon-muted);
+  cursor: pointer;
+  border-radius: var(--ny-radius-md);
+}
+
+.bottomTabItem:focus-visible {
+  outline: 2px solid var(--ny-focus-ring);
+  outline-offset: 2px;
+}
+
+.bottomTabPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 30px;
+  border-radius: var(--ny-component-radius-badge);
+  background-color: transparent;
+  transition: background-color var(--ny-motion-duration-fast) var(--ny-motion-easing-standard);
+}
+
+.bottomTabPillActive {
+  background-color: var(--ny-accent-tint);
+  color: var(--ny-brand-primary);
+}
+
+.bottomTabLabel {
+  font-size: var(--ny-type-label-size);
+  line-height: var(--ny-type-label-line-height);
+  font-weight: var(--ny-type-label-weight);
+  color: var(--ny-text-secondary);
+}
+
+.bottomTabLabelActive {
+  color: var(--ny-brand-primary);
+}
+
+/* EditorialSidebar (Desktop Web 260px) */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: var(--ny-surface-subtle);
+  padding: var(--ny-space-6) var(--ny-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-6);
+  border: none;
+  box-shadow: var(--ny-shadow);
+}
+
+.sidebarHeader {
+  padding-inline: var(--ny-space-3);
+}
+
+.sidebarGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-1);
+}
+
+.sidebarGroupTitle {
+  margin: 0;
+  padding-inline: var(--ny-space-3);
+  padding-bottom: var(--ny-space-1);
+  font-size: var(--ny-type-label-size);
+  line-height: var(--ny-type-label-line-height);
+  font-weight: var(--ny-type-label-weight);
+  letter-spacing: var(--ny-type-label-tracking);
+  color: var(--ny-text-tertiary);
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: var(--ny-space-3);
+  width: 100%;
+  min-height: 44px;
+  padding-block: 8px;
+  padding-inline: var(--ny-space-3);
+  border-radius: var(--ny-component-radius-selector);
+  background-color: transparent;
+  color: var(--ny-text-primary);
+  font-size: var(--ny-type-body-md-size);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebarItem:hover {
+  background-color: var(--ny-surface-muted);
+}
+
+.sidebarItemActive {
+  background-color: var(--ny-brand-primary);
+  color: var(--ny-brand-on-primary);
+  font-weight: 600;
+}
+
+.sidebarItemActive:hover {
+  background-color: var(--ny-brand-primary-hover);
+}
+
+.sidebarItem:focus-visible {
+  outline: 2px solid var(--ny-focus-ring);
+  outline-offset: 2px;
+}
+
+/* EditorialTabs */
+.tabsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ny-space-4);
+}
+
+.tabButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-block: 10px;
+  padding-inline: 4px;
+  background: transparent;
+  color: var(--ny-text-secondary);
+  font-size: var(--ny-type-body-md-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabButtonActive {
+  color: var(--ny-text-primary);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid var(--ny-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--ny-radius-md);
+}
+
+.tabIndicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--ny-brand-primary);
+}
+
+.tabIndicatorAnimated {
+  transition: transform var(--ny-motion-duration-fast) var(--ny-motion-easing-standard),
+    opacity var(--ny-motion-duration-fast) var(--ny-motion-easing-standard);
+}
+
+.tabIndicatorStatic {
+  transition: none;
+}
+
+/* ListRow / NavigationRow / SettingsGroup */
+.settingsGroupWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-2);
+  width: 100%;
+}
+
+.settingsGroupHeading {
+  margin: 0;
+  padding-inline: var(--ny-space-3);
+  font-size: var(--ny-type-label-size);
+  line-height: var(--ny-type-label-line-height);
+  font-weight: var(--ny-type-label-weight);
+  letter-spacing: var(--ny-type-label-tracking);
+  color: var(--ny-text-secondary);
+}
+
+.settingsGroupSurface {
+  background-color: var(--ny-surface-primary);
+  border-radius: var(--ny-component-radius-editorial-surface);
+  padding: var(--ny-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-1);
+  border: none;
+  box-shadow: var(--ny-shadow);
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ny-space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--ny-space-3) var(--ny-space-4);
+  border-radius: var(--ny-radius-md);
+  background-color: transparent;
+  color: var(--ny-text-primary);
+  text-align: start;
+  border: none;
+  box-shadow: var(--ny-shadow);
+}
+
+.listRowInteractive {
+  cursor: pointer;
+}
+
+.listRowInteractive:hover:not(:disabled) {
+  background-color: var(--ny-surface-subtle);
+}
+
+.listRowInteractive:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.listRowInteractive:focus-visible {
+  outline: 2px solid var(--ny-focus-ring);
+  outline-offset: 2px;
+}
+
+.listRowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--ny-space-3);
+  flex: 1;
+  min-width: 0;
+}
+
+.listRowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.listRowTitle {
+  font-size: var(--ny-type-body-md-size);
+  line-height: var(--ny-type-body-md-line-height);
+  font-weight: 500;
+  color: var(--ny-text-primary);
+}
+
+.listRowSubtitle {
+  font-size: var(--ny-type-body-sm-size);
+  line-height: var(--ny-type-body-sm-line-height);
+  color: var(--ny-text-secondary);
+}
+
+.listRowTrailing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ny-space-2);
+  color: var(--ny-text-secondary);
+  font-size: var(--ny-type-body-sm-size);
+}

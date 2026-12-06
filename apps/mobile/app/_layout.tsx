@@ -1,5 +1,6 @@
 import { createNativeTheme } from "@niyyahra/tokens/native";
 import { UserPreferencesSchema, type Locale, type ThemeMode, type UserPreferences } from "@niyyahra/validation";
+import * as Font from "expo-font";
 import { Stack } from "expo-router";
 import * as SQLite from "expo-sqlite";
 import { StatusBar } from "expo-status-bar";
@@ -22,6 +23,7 @@ import {
   STRUCTURAL_SEARCH_FIXTURES,
   type MobileFoundationServices,
 } from "../src/services/foundation-context";
+import { NIYYAHRA_MOBILE_FONTS } from "../src/theme/fonts";
 import { MobileThemeProvider, useMobileFoundationTheme } from "../src/theme/ThemeProvider";
 
 const DB_NAME = "niyyahra.db";
@@ -74,7 +76,10 @@ export default function RootLayout(): React.JSX.Element {
   const initializeFoundation = useCallback(async (): Promise<void> => {
     setState((prev) => ({ ...prev, status: "loading", errorMessage: null }));
     try {
-      const db = await SQLite.openDatabaseAsync(DB_NAME);
+      const [db] = await Promise.all([
+        SQLite.openDatabaseAsync(DB_NAME),
+        Font.loadAsync(NIYYAHRA_MOBILE_FONTS),
+      ]);
       const executor = new ExpoSqliteExecutor(db);
       const migrationResult = await runSqliteMigrations(executor);
 

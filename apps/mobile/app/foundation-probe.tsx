@@ -1,6 +1,6 @@
 import { calculateDailyPrayerTimes, calculateQiblaBearing, gregorianToHijri } from "@niyyahra/domain";
 import { formatLocaleNumber } from "@niyyahra/i18n";
-import { router } from "expo-router";
+import { Link, router } from "expo-router";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -148,6 +148,24 @@ export default function MobileFoundationProbeScreen(): React.JSX.Element {
                 Probe /health
               </Text>
             </Pressable>
+
+            <Link href="/components-preview" asChild>
+              <Pressable
+                accessibilityRole="button"
+                style={[
+                  styles.actionPill,
+                  theme.elevation,
+                  {
+                    backgroundColor: theme.palette.surface.subtle,
+                    borderRadius: theme.radii.button,
+                  },
+                ]}
+              >
+                <Text style={[styles.actionText, { color: theme.palette.text.primary }]}>
+                  Component Playground
+                </Text>
+              </Pressable>
+            </Link>
           </View>
         </View>
       </ScrollView>

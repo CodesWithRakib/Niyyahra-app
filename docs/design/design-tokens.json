@@ -1,0 +1,164 @@
+{
+  "$schema": "https://niyyahra.dev/schemas/design-tokens.v1.json",
+  "version": "1.1.0",
+  "elevation": {
+    "shadow": "none",
+    "androidElevation": 0
+  },
+  "themes": {
+    "light": {
+      "bg": {
+        "canvas": "#F5F1E8",
+        "scrim": "rgba(16, 46, 40, 0.45)"
+      },
+      "surface": {
+        "primary": "#FFFCF5",
+        "subtle": "#EDE7DA",
+        "muted": "#E5DEC9",
+        "elevated": "#FFFFFF"
+      },
+      "brand": {
+        "primary": "#174B3B",
+        "primaryHover": "#123D30",
+        "onPrimary": "#FFFCF5"
+      },
+      "text": {
+        "primary": "#192D25",
+        "secondary": "#55635C",
+        "tertiary": "#68766F",
+        "inverse": "#F3EBDC"
+      },
+      "icon": {
+        "primary": "#192D25",
+        "muted": "#718078"
+      },
+      "accent": {
+        "decorative": "#B69A61",
+        "text": "#8B713D",
+        "tint": "#F2EBDC"
+      },
+      "focus": {
+        "ring": "#174B3B"
+      },
+      "status": {
+        "successText": "#174B3B",
+        "successBg": "#E4EFEA",
+        "warningText": "#8A5A12",
+        "warningBg": "#F7EEDB",
+        "errorText": "#99352E",
+        "errorBg": "#F7E5E3",
+        "infoText": "#2C5266",
+        "infoBg": "#E5EEF2"
+      }
+    },
+    "dark": {
+      "bg": {
+        "canvas": "#102E28",
+        "scrim": "rgba(6, 18, 15, 0.65)"
+      },
+      "surface": {
+        "primary": "#193B33",
+        "subtle": "#14352E",
+        "muted": "#1E463D",
+        "elevated": "#224F45"
+      },
+      "brand": {
+        "primary": "#D7BF87",
+        "primaryHover": "#E3CE9D",
+        "onPrimary": "#102E28"
+      },
+      "text": {
+        "primary": "#F3EBDC",
+        "secondary": "#B8C9BC",
+        "tertiary": "#96AA9C",
+        "inverse": "#192D25"
+      },
+      "icon": {
+        "primary": "#F3EBDC",
+        "muted": "#8FA696"
+      },
+      "accent": {
+        "decorative": "#D7BF87",
+        "text": "#D7BF87",
+        "tint": "#23473E"
+      },
+      "focus": {
+        "ring": "#D7BF87"
+      },
+      "status": {
+        "successText": "#8FD4B4",
+        "successBg": "#1C473C",
+        "warningText": "#E8C476",
+        "warningBg": "#3B321D",
+        "errorText": "#F29B92",
+        "errorBg": "#442422",
+        "infoText": "#9EC5D8",
+        "infoBg": "#1C3947"
+      }
+    }
+  },
+  "typography": {
+    "families": {
+      "englishUI": "Manrope, Inter, system-ui, sans-serif",
+      "englishEditorial": "Manrope, system-ui, sans-serif",
+      "bangla": "Noto Sans Bengali, Hind Siliguri, sans-serif",
+      "arabicQuran": "Amiri, Noto Naskh Arabic, serif",
+      "arabicUI": "Noto Naskh Arabic, Tahoma, sans-serif",
+      "mono": "JetBrains Mono, ui-monospace, monospace"
+    },
+    "scale": {
+      "displayLg": { "size": 32, "lineHeight": 40, "weight": "600", "letterSpacing": -0.4 },
+      "displayMd": { "size": 26, "lineHeight": 34, "weight": "600", "letterSpacing": -0.25 },
+      "headingLg": { "size": 22, "lineHeight": 30, "weight": "600", "letterSpacing": -0.15 },
+      "headingMd": { "size": 18, "lineHeight": 26, "weight": "600", "letterSpacing": 0 },
+      "bodyLg": { "size": 16, "lineHeight": 26, "weight": "400", "letterSpacing": 0 },
+      "bodyMd": { "size": 15, "lineHeight": 23, "weight": "400", "letterSpacing": 0 },
+      "bodySm": { "size": 13, "lineHeight": 19, "weight": "400", "letterSpacing": 0.1 },
+      "label": { "size": 12, "lineHeight": 16, "weight": "600", "letterSpacing": 0.5 },
+      "arabicReaderDefault": { "size": 28, "lineHeight": 56, "weight": "400", "letterSpacing": 0 },
+      "arabicDuaDefault": { "size": 24, "lineHeight": 46, "weight": "400", "letterSpacing": 0 }
+    }
+  },
+  "spacing": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64
+  },
+  "radii": {
+    "none": 0,
+    "md": 16,
+    "lg": 20,
+    "xl": 24,
+    "pill": 9999
+  },
+  "componentRadii": {
+    "button": 9999,
+    "badge": 9999,
+    "inputSingleLine": 9999,
+    "inputMultiline": 16,
+    "selector": 9999,
+    "sheet": 24,
+    "editorialSurface": 20
+  },
+  "motion": {
+    "duration": {
+      "instant": 100,
+      "fast": 160,
+      "normal": 240,
+      "slow": 360
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+      "decelerate": "cubic-bezier(0.0, 0.0, 0.2, 1.0)",
+      "accelerate": "cubic-bezier(0.4, 0.0, 1.0, 1.0)"
+    }
+  }
+}

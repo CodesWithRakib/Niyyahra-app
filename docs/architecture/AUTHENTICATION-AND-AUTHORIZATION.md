@@ -6,8 +6,8 @@
 ---
 
 ## 1. End-User Authentication Flows (Opt-In Only)
-1. **Passwordless Email OTP:** User enters email -> API sends 6-digit random OTP (`crypto.randomInt`, hashed with Argon2id/SHA-256 + salt in DB, max 5 verification attempts, 10-minute expiry). Eliminates weak password reuse!
-2. **Google OAuth 2.0 (PKCE):** Native Google Sign-In / Expo AuthSession on Mobile; OAuth PKCE redirect on Web. Verified server-side via Google JWKS token verification.
+1. **Passwordless Email OTP:** User enters email -> API sends 6-digit random OTP (`crypto.randomInt(100_000, 1_000_000)`, hashed with per-challenge random 16-byte salt + `scryptSync`, verified with `timingSafeEqual`, max 5 verification attempts, 10-minute expiry, per-email rate limit). In local development/test, `MailerService` delivers via local Mailpit SMTP (`SMTP_HOST=localhost`, `SMTP_PORT=1025`, UI on `http://localhost:8025`).
+2. **Google OAuth 2.0 (PKCE):** `POST /api/v1/auth/google/start` validates `redirectUri` allowlist and stores single-use S256 `codeChallenge` + SHA-256 `stateHash` in `oauth_pkce_states`. `POST /api/v1/auth/google` verifies PKCE verifier, exchanges authorization code (or accepts mobile ID token), verifies JWKS signature + `iss`/`aud`/`email_verified` via `jose`, and links verified emails safely. Requires `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in `.env` (returns `503 GOOGLE_OAUTH_NOT_CONFIGURED` if unset).
 
 ## 2. Token Lifecycle & Platform Storage
 

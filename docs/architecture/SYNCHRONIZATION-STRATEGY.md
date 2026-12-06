@@ -42,6 +42,7 @@ sequenceDiagram
 
 ---
 
-## 3. Sync Triggers & Backoff
-- **Triggers:** App foreground resume (debounced `>= 60s`), `5s` after local mutation (if online & Wi-Fi preference met), manual `Sync Now` (`SCR-35`), pull-to-refresh (`SCR-06`).
-- **Error Backoff:** Exponential backoff (`5s -> 15s -> 45s -> 2m -> 5m` cap) with jitter; pauses cleanly when device reports offline (`NetInfo`).
+## 3. Concurrency, Idempotency & Sync Triggers
+- **Atomic Per-User Serialization:** `POST /api/v1/sync/push` executes inside a single PostgreSQL transaction holding `pg_advisory_xact_lock(hashtext(userId))` so concurrent multi-device syncs from the same user never race on first-insert merges (`quran_surah_progress` / `quran_notes`), while maintaining zero cross-user blocking.
+- **Note Conflict Trigger:** Conflict-copy preservation triggers when an active note exists for `(userId, surahId, ayahNumber)` with distinct text and either a divergent `entityId` or an older `incoming.updatedAt < existing.updatedAt`. Sequential edits to the canonical pulled `entityId` update cleanly without duplicating text.
+- **Triggers & Backoff:** App foreground resume (debounced `>= 60s`), `5s` after local mutation, manual `Sync Now` (`SCR-35`), exponential backoff (`5s -> 15s -> 45s -> 2m -> 5m` cap) with jitter.

@@ -1,7 +1,7 @@
 # NIYYAHRA — Architecture Decision Records (ADRs)
 
 **Document ID:** `ARCH-002`  
-**Status:** Proposed Technical Baseline (`DEC-007`)
+**Status:** `DEC-007` Approved (`TASK-01`–`TASK-05` Baseline)
 
 ---
 
@@ -51,3 +51,21 @@
 - **Context:** Users may edit prayer logs, Qaza counts, bookmarks, and notes offline on both phone and laptop.
 - **Decision:** **Outbox-driven Incremental Delta Sync** (`updated_at` LWW for idempotent state records + append-only event log for Qaza counters + tombstones for deletes).
 - **Rationale:** Avoids complex CRDT overhead while guaranteeing that offline Qaza `-1` completions from two devices never overwrite each other.
+
+## ADR-009: TypeScript Version Lock (`~5.9.3`) over `7.0.x`
+- **Context:** Phase 11 dependency verification showed npm `latest` for `typescript` is `7.0.2`, whereas `typescript-eslint@8.74.0` explicitly enforces peer dependency `"typescript": ">=4.8.4 <6.1.0"`, and Expo/Next/Nest ecosystems standardize on TS `5.9.x`.
+- **Decision:** Pin `"typescript": "~5.9.3"` across all workspace packages and `packages/tsconfig`.
+- **Consequences:** Full compatibility with ESLint 10, `typescript-eslint@8.74.0`, Vitest 5, Next.js, Expo, and NestJS; TS 6/7 upgrade can be evaluated cleanly in a dedicated future chore once downstream ecosystems declare support.
+
+## ADR-010: Astronomical, Geomagnetic & Gazetteer Library Verification
+- **Context:** Phase 11 requires verified, permissively licensed engines for `@niyyahra/domain` (`TASK-04`).
+- **Decisions & Licenses Verified:**
+  1. **Prayer Calculation:** `adhan@4.4.6` (**MIT**, zero runtime dependencies, maintained through `2026-08-31`) wrapped behind `@niyyahra/domain/prayer` with a custom **Islamic Foundation Bangladesh** preset (`Fajr 18°`, `Isha 18°`, configurable) and `Hanafi` / `Standard` Madhhab support.
+  2. **Geomagnetic Declination:** `geomagnetism@0.2.0` (**Apache-2.0**, updated `2024-12-22`) wrapped behind `@niyyahra/domain/qibla`, verified against 2026 coordinates alongside native Android `GeomagneticField` fallback.
+  3. **City Gazetteer:** GeoNames `cities15000` (**CC BY 4.0**) trimmed to `(name, countryCode, lat, lon, ianaTz)` for offline selection & reverse-geocoding. Mandatory attribution (`www.geonames.org`, CC BY 4.0 license link, modification note) must ship in `SCR-36` Privacy & About (`attributions.json`).
+
+## ADR-011: NestJS 11 (`^11.2.12`) Pin for `nestjs-zod` & `zod` v4 Compatibility + Direct `pino` Logger
+- **Context:** Phase 12 dependency check showed `@nestjs/common` `latest` on npm is `12.6.3`, whereas `nestjs-zod@5.6.0` (supporting `zod ^4.0.0`) enforces peer dependency `"@nestjs/common": "^10.0.0 || ^11.0.0"`.
+- **Decision:** Pin NestJS core packages (`@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`, `@nestjs/testing`) to `^11.2.12` and wrap `pino@10.4.0` directly in a NestJS `LoggerService` + HTTP request-ID middleware (`AppLoggerService`) rather than adding `nestjs-pino`.
+- **Consequences:** Full compatibility with `nestjs-zod@5.6.0` and `@niyyahra/validation` (`zod v4`), plus explicit Pino redaction of `authorization`, `cookie`, `email`, `otp`, and `payload` without extra adapter peer conflicts.
+- **Local Docker Isolation Note:** Because host environments may run native PostgreSQL services on ports `5432–5434`, `docker-compose.yml` maps PostgreSQL 18 to `${NIYYAHRA_PG_PORT:-15432}:5432` to prevent port collisions while preserving full containerized PostgreSQL 18 + Mailpit verification.

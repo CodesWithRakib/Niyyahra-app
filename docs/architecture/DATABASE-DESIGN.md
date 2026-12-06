@@ -63,6 +63,8 @@ erDiagram
 
 ---
 
-## 4. Religious Content & CMS Tables (PostgreSQL Only -> Published to Bundles)
-- `content_packs`: `id`, `domain` (`quran|tafsir|dua|dhikr|hadith|reflection`), `locale`, `version`, `source_name`, `license_type`, `status` (`DRAFT|TECH_VALIDATED|SCHOLAR_REVIEW|APPROVED|PUBLISHED`), `reviewed_by_cms_user_id`, `published_at`, `bundle_sha256`.
+## 4. Religious Content & CMS Tables + Migrations (PostgreSQL Only)
+- **Migrations:** Managed in `apps/api/drizzle/` via `drizzle-kit generate` & `drizzle-kit migrate` (initial baseline `0000_silent_taskmaster.sql` creating `sync_server_seq` + 20 relational tables).
+- **Auth Support Tables:** `email_otp_challenges` (scrypt-salted OTP hashes, 5-attempt lock), `oauth_pkce_states` (single-use SHA-256 state + S256 challenge), `sync_applied_mutations` (per-user `mutation_id` idempotency table).
+- `content_packs`: `id`, `slug`, `domain` (`quran|tafsir|dua|dhikr|hadith|reflection`), `locale`, `version`, `source_name`, `license_type`, `license_cleared`, `status` (`DRAFT|SCHOLAR_REVIEW|APPROVED|PUBLISHED`), `reviewed_by_cms_user_id`, `published_by_cms_user_id`, `scheduled_publish_at`, `published_at`, `bundle_sha256`, `bundle_size_bytes`.
 - `cms_users` & `cms_audit_logs`: Strict separation from end-user `users` table!

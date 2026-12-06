@@ -28,7 +28,7 @@ Privacy-conscious users, reviewers verifying religious sources, and authenticate
    - `Anonymous Diagnostics / Crash Reports` toggle (default opt-in or strict minimal—zero worship data ever included!).
    - `Delete Cloud Account & Data` (visible when authenticated, requires re-authentication / typed confirmation!).
    - `Clear All Local App Data` (guarded confirmation for resetting device completely).
-4. **Content Sources & Attributions (Crucial Trust Section):** Expandable list showing exact Quran text edition, Bangla & English translation credits, Hadith sources, Tafsir sources, Reciter credits, and Open-Source Software Licenses.
+4. **Content Sources & Attributions (Crucial Trust Section):** Expandable list showing exact Quran text edition, Bangla & English translation credits, Hadith sources, Tafsir sources, Reciter credits, GeoNames `cities15000` city directory attribution (`www.geonames.org`, CC BY 4.0), and Open-Source Software Licenses.
 5. **Legal & Support:** `Privacy Policy`, `Terms of Service`, `Report a Content / Text Issue` (opens structured email/feedback link to report typos in translations/citations!).
 
 ## 7. Detailed Layout Description

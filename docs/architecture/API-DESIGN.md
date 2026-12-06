@@ -29,9 +29,11 @@
 | :--- | :--- | :--- |
 | `POST /api/v1/auth/email/request-otp` | Public (Rate-limited) | Sends 6-digit OTP to email (`10m` TTL). |
 | `POST /api/v1/auth/email/verify` | Public | Verifies OTP; returns Access JWT + Refresh token (cookie on Web, body on Mobile). |
-| `POST /api/v1/auth/google` | Public | Exchanges Google ID token / PKCE code for session. |
+| `POST /api/v1/auth/google/start` | Public | Issues single-use PKCE state & Google authorization URL (requires `GOOGLE_CLIENT_ID`). |
+| `POST /api/v1/auth/google` | Public | Exchanges Google PKCE authorization code or ID token for session. |
 | `POST /api/v1/auth/refresh` | Refresh Token | Rotates refresh token and issues fresh 15m Access JWT. |
 | `POST /api/v1/auth/logout` | Bearer JWT | Revokes current refresh token family. |
+| `GET /api/v1/auth/me` | Bearer JWT | Returns authenticated user profile & active device sessions. |
 | `DELETE /api/v1/account` | Bearer JWT (Recent auth) | Initiates user account soft-delete + immediate token revocation (`SCR-36`). |
 
 ### Synchronization (`SyncModule`)
@@ -69,14 +71,20 @@
 ### Public Content & Utilities (`ContentModule`)
 | Method & Path | Auth | Purpose |
 | :--- | :--- | :--- |
-| `GET /api/v1/content/manifest` | Public (Cacheable) | Returns latest published pack versions, CDN URLs, and SHA-256 checksums. |
-| `GET /api/v1/content/tafsir/:surahId/:ayahNumber?edition=ibn-kathir-en` | Public | On-demand Tafsir fetch for `SCR-16` when not downloaded offline. |
-| `GET /api/v1/utilities/metal-rates?currency=BDT` | Public (Cached) | Optional cached gold/silver per-gram reference rates (`DEC-006`) for `SCR-31`. |
+| `GET /api/v1/content/manifest` | Public (Cacheable) | Returns latest published & licensed pack versions, bundle URLs, and SHA-256 checksums. |
+| `GET /api/v1/content/bundles/:slug/:version` | Public (Immutable) | Serves published content pack bundle (`Cache-Control: immutable`). |
+| `GET /api/v1/content/items?domain=&locale=&page=1&limit=20` | Public | Paginated & filtered items from published, licensed packs. |
+| `GET /api/v1/content/tafsir/:surahId/:ayahNumber?edition=` | Public | On-demand attributed Tafsir lookup from published Tafsir packs. |
+| `GET /api/v1/utilities/metal-rates?currency=BDT` | Public (Deferred `DEC-006`) | Deferred until live metal-price provider API key is selected (`SCR-31` uses manual entry in v1.0). |
 
 ### Internal Admin CMS (`/api/v1/admin/*`)
 | Method & Path | Role Required | Purpose |
 | :--- | :--- | :--- |
-| `POST /api/v1/admin/packs` | `CONTENT_EDITOR` | Create/import draft translation, Dua, or Hadith pack. |
-| `POST /api/v1/admin/packs/:id/submit-review` | `CONTENT_EDITOR` | Runs technical validation (6,236 Ayahs / citations) -> moves to `SCHOLAR_REVIEW`. |
-| `POST /api/v1/admin/packs/:id/approve` | `SCHOLAR_REVIEWER` | Records scholarly sign-off in `cms_audit_logs`. |
-| `POST /api/v1/admin/packs/:id/publish` | `ADMIN` | Generates signed JSON/SQLite bundle on CDN and updates live manifest. |
+| `POST /api/v1/admin/auth/login` | Public (CMS Staff) | Authenticates isolated `cms_users` staff and issues `aud: niyyahra-admin` JWT. |
+| `GET /api/v1/admin/packs` | `CONTENT_EDITOR`, `SCHOLAR_REVIEWER`, `ADMIN` | Lists CMS packs filtered by `status`, `domain`, `locale`. |
+| `POST /api/v1/admin/packs` | `CONTENT_EDITOR`, `ADMIN` | Create/import draft translation, Dua, Hadith, Tafsir, or Dhikr pack. |
+| `PATCH /api/v1/admin/packs/:id` | `CONTENT_EDITOR`, `ADMIN` | Update `DRAFT` pack prior to review submission. |
+| `POST /api/v1/admin/packs/:id/submit-review` | `CONTENT_EDITOR`, `ADMIN` | Runs Zod/citation/license validation -> moves to `SCHOLAR_REVIEW`. |
+| `POST /api/v1/admin/packs/:id/approve` | `SCHOLAR_REVIEWER` | Approves or requests changes (enforces `creator != reviewer`), writes `cms_audit_logs`. |
+| `POST /api/v1/admin/packs/:id/publish` | `ADMIN` | Computes SHA-256 bundle metadata and publishes (with optional `scheduledPublishAt`). |
+| `GET /api/v1/admin/packs/:id/audit` | `CONTENT_EDITOR`, `SCHOLAR_REVIEWER`, `ADMIN` | Inspect immutable workflow audit trail for a pack. |

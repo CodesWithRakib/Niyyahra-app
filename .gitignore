@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Cache
+dist/
+dist-gen/
+build/
+.turbo/
+.next/
+.expo/
+coverage/
+*.tsbuildinfo
+
+# Generated token outputs (rebuilt via @niyyahra/tokens)
+packages/tokens/generated/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,33 @@
+{
+  "name": "@niyyahra/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./css": "./generated/tokens.css",
+    "./native": {
+      "types": "./dist/src/native.d.ts",
+      "default": "./dist/src/native.js"
+    }
+  },
+  "devDependencies": {
+    "@niyyahra/tsconfig": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build-gen.json && node ./dist-gen/build.js && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "clean": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('dist-gen',{recursive:true,force:true});fs.rmSync('generated',{recursive:true,force:true});\""
+  }
+}

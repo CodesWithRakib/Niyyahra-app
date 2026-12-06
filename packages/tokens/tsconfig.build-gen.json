@@ -1,0 +1,14 @@
+{
+  "extends": "@niyyahra/tsconfig/library.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist-gen",
+    "types": ["node"]
+  },
+  "include": [
+    "src/build.ts",
+    "src/contrast.ts",
+    "src/generators.ts",
+    "src/schema.ts"
+  ]
+}

@@ -1,0 +1,144 @@
+.pageShell {
+  max-width: 820px;
+  margin-inline: auto;
+  padding: var(--ny-space-8) var(--ny-space-5) var(--ny-space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-6);
+}
+
+.headerGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ny-space-2);
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--ny-component-radius-badge);
+  background-color: var(--ny-accent-tint);
+  color: var(--ny-accent-text);
+  font-size: var(--ny-type-label-size);
+  font-weight: var(--ny-type-label-weight);
+  letter-spacing: var(--ny-type-label-tracking);
+}
+
+.editorialTitle {
+  margin: 0;
+  font-size: var(--ny-type-display-lg-size);
+  line-height: var(--ny-type-display-lg-line-height);
+  font-weight: var(--ny-type-display-lg-weight);
+  letter-spacing: var(--ny-type-display-lg-tracking);
+  color: var(--ny-text-primary);
+}
+
+.editorialSubtitle {
+  margin: 0;
+  font-size: var(--ny-type-body-lg-size);
+  line-height: var(--ny-type-body-lg-line-height);
+  color: var(--ny-text-secondary);
+}
+
+.editorialSurface {
+  background-color: var(--ny-surface-primary);
+  border-radius: var(--ny-component-radius-editorial-surface);
+  padding: var(--ny-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-4);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--ny-type-heading-md-size);
+  line-height: var(--ny-type-heading-md-line-height);
+  font-weight: var(--ny-type-heading-md-weight);
+  color: var(--ny-text-primary);
+}
+
+.mutedBody {
+  margin: 0;
+  font-size: var(--ny-type-body-sm-size);
+  line-height: var(--ny-type-body-sm-line-height);
+  color: var(--ny-text-secondary);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ny-space-2);
+}
+
+.pillSelector {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--ny-component-radius-selector);
+  background-color: var(--ny-surface-subtle);
+  color: var(--ny-text-primary);
+  font-size: var(--ny-type-body-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ny-motion-duration-fast) var(--ny-motion-easing-standard);
+}
+
+.pillSelectorActive {
+  background-color: var(--ny-brand-primary);
+  color: var(--ny-brand-on-primary);
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: var(--ny-component-radius-input-single-line);
+  background-color: var(--ny-surface-subtle);
+  color: var(--ny-text-primary);
+  font-size: var(--ny-type-body-md-size);
+}
+
+.searchInput::placeholder {
+  color: var(--ny-text-tertiary);
+}
+
+.fixtureList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-3);
+}
+
+.fixtureItem {
+  background-color: var(--ny-surface-subtle);
+  border-radius: var(--ny-component-radius-editorial-surface);
+  padding: var(--ny-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ny-space-1);
+}
+
+.fixtureTitle {
+  margin: 0;
+  font-size: var(--ny-type-body-md-size);
+  font-weight: 600;
+  color: var(--ny-text-primary);
+}
+
+.primaryPillCta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--ny-component-radius-button);
+  background-color: var(--ny-brand-primary);
+  color: var(--ny-brand-on-primary);
+  font-size: var(--ny-type-body-md-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryPillCta:hover {
+  background-color: var(--ny-brand-primary-hover);
+}

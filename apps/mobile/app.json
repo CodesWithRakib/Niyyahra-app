@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "NIYYAHRA",
+    "slug": "niyyahra",
+    "version": "0.1.0",
+    "scheme": "niyyahra",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.niyyahra.app.dev",
+      "adaptiveIcon": {
+        "backgroundColor": "#102E28"
+      },
+      "permissions": []
+    },
+    "ios": {
+      "bundleIdentifier": "com.niyyahra.app.dev",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true,
+          "android": {
+            "enableFTS": true
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization"
+    ],
+    "extra": {
+      "supportsRTL": true
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

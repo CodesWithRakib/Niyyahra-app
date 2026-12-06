@@ -45,6 +45,7 @@ export default defineConfig(
       "packages/domain/src/**/*.ts",
       "packages/validation/src/**/*.ts",
       "packages/i18n/src/**/*.ts",
+      "packages/api-client/src/**/*.ts",
     ],
     rules: {
       "no-restricted-imports": [

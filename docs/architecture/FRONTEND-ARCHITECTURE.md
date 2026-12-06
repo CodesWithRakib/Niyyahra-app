@@ -18,11 +18,11 @@
 | `/admin/*` | Dynamic SSR + Protected Client Forms | Strictly authenticated internal staff portal (`ADMIN`, `SCHOLAR_REVIEWER`, `CONTENT_EDITOR`). |
 
 ## 3. State Management & Persistence
-- **Local Store (`IndexedDB` via `Dexie`):** Mirrors mobile entity structure (`userPreferences`, `prayerLogs`, `qazaEvents`, `bookmarks`, `notes`, `routines`, `amalLogs`, `khatamPlans`, `cachedQuranSurahs`, `syncOutbox`).
-- **Server State (`TanStack Query`):** Used strictly for remote Tafsir lookups, Admin CMS mutations, and Auth/Sync status—never wraps local-only prayer math!
-- **Global Audio Provider:** React Context wrapping root `(app)` layout owning an HTML5 `<audio>` element + `navigator.mediaSession` integration so audio continues seamlessly across Next.js App Router transitions.
+- **Local Store (Native `IndexedDB`):** Versioned browser persistence (`niyyahra_web`, v1 schema in `apps/web/src/db/`) using typed native `IDBDatabase` transactions without an external IndexedDB wrapper (`user_preferences`, `sync_outbox`, `sync_state`, `content_cache`, validated with Zod contracts and tested via `fake-indexeddb`).
+- **Server State & API Client (`@niyyahra/api-client`):** Shared typed client configured with `WebCookieAuthAdapter` (`credentials: "include"` + single-flight refresh mutex, zero `document.cookie` or JS token storage access).
+- **Global Audio Provider:** Deferred to `TASK-15` (React Context wrapping root `(app)` layout owning an HTML5 `<audio>` element + `navigator.mediaSession` integration).
 
 ## 4. Styling & RTL Implementation
-- Build script outputs `tokens.css` declaring `[data-theme="light"]` and `[data-theme="dark"]` CSS Custom Properties directly from `design-tokens.json`.
-- `<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>` updated dynamically; CSS Modules use logical properties (`margin-inline-start`, `border-inline-end`) exclusively.
-- Bundled fonts (`Manrope`, `Noto Sans Bengali`, `Amiri`, `Noto Naskh Arabic`) loaded via `next/font/google` (self-hosted at build time by Next.js!) so zero external font CDN requests occur at runtime.
+- `@niyyahra/tokens/css` provides `[data-theme="light"]` and `[data-theme="dark"]` CSS Custom Properties generated from `design-tokens.json`, enforcing zero borders, `box-shadow: none`, and pill radii.
+- `<html lang={uiLocale} dir={direction}>` updates dynamically; CSS Modules use logical properties (`margin-inline`, `padding-inline`).
+- Self-hosted fonts (`@fontsource/manrope`, `@fontsource/noto-sans-bengali`, `@fontsource/noto-naskh-arabic`, `@fontsource/amiri`) bundle cleanly at build time so zero external font CDN requests occur at runtime or during offline CI builds.

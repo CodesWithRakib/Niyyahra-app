@@ -19,12 +19,13 @@ apps/mobile/
 │   ├── settings/               # SCR-34..36
 │   └── notifications.tsx       # SCR-08
 ├── src/
-│   ├── db/                     # Drizzle + expo-sqlite schema, migrations, FTS5 queries
-│   ├── repositories/           # Domain data access & sync outbox recording
-│   ├── services/               # Platform adapters (AlarmScheduler, QiblaSensor, AudioPlayer, SecureAuth)
-│   ├── theme/                  # ThemeProvider consuming @niyyahra/tokens
-│   └── components/             # RN Component Library implementation
+│   ├── db/                     # SqliteExecutor (expo-sqlite / node:sqlite tests), versioned FTS5 migrations, repositories
+│   ├── services/               # Platform adapters (ExpoSecureTokenStore, API client factory, RTL policy, FoundationContext)
+│   ├── theme/                  # MobileThemeProvider consuming @niyyahra/tokens/native (elevation: 0, zero borders)
+│   └── components/             # ErrorBoundary and upcoming RN Component Library (TASK-11)
 ```
+
+*(Note: Feature repositories, `AlarmScheduler`, `QiblaSensorService`, and `AudioPlaybackService` will be expanded during `TASK-11`–`TASK-15`.)*
 
 ## 2. Platform Abstraction for Future iOS Support
 Every hardware or OS-specific capability sits behind a clean TypeScript interface under `src/services/`:

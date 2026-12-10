@@ -88,3 +88,4 @@ This directory (`docs/`) contains the complete, implementation-ready product, UI
 - [FEATURE-DEPENDENCIES.md](./implementation/FEATURE-DEPENDENCIES.md) — Dependency DAG and critical path across features and infrastructure.
 - [TASK-BREAKDOWN.md](./implementation/TASK-BREAKDOWN.md) — Granular, dependency-ordered engineering tasks (`TASK-*`) with deliverables and verification methods.
 - [DEFINITION-OF-DONE.md](./implementation/DEFINITION-OF-DONE.md) — Standards for code, tests, docs, accessibility, and design sign-off.
+Developer: Md.Rakib Islam
